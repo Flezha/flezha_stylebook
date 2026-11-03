@@ -1,0 +1,2232 @@
+/*
+ * Flezha stylebook — component recipes
+ *
+ * Plain CSS classes, framework-agnostic: an Angular component, a Phoenix
+ * function component, and an Astro component all render the same classes.
+ * Behaviors (theme toggle, tabs) live in ../js as dependency-free modules.
+ * Import after tokens.css and base.css.
+ */
+
+/* ══ Layout ══ */
+
+.flz-container {
+  margin-inline: auto;
+  max-width: var(--container-max);
+  padding-inline: var(--space-5);
+  width: 100%;
+}
+
+.flz-section {
+  padding-block: var(--space-8);
+}
+
+.flz-section-head {
+  margin-bottom: var(--space-7);
+  max-width: 46rem;
+}
+
+.flz-section-head > p {
+  color: var(--text-secondary);
+  margin-top: var(--space-3);
+}
+
+/* ══ Type helpers ══ */
+
+.flz-display {
+  font-family: var(--font-display);
+  font-size: var(--font-hero);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.flz-title-xl {
+  font-family: var(--font-display);
+  font-size: var(--font-3xl);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.flz-title-lg {
+  font-family: var(--font-display);
+  font-size: var(--font-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Uppercase micro-label: eyebrows, card headings, table headers, dt terms.
+   The app layer's panel titles, table headers and stat terms are the same
+   treatment, so they share this block rather than restating it. */
+.flz-label,
+.flz-facts dt,
+.flz-panel-title,
+.flz-table th,
+.flz-stat > dt {
+  color: var(--text-secondary);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ══ Buttons ══ */
+
+.flz-button {
+  align-items: center;
+  background: var(--brand-solid);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--text-on-brand);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 600;
+  gap: var(--space-2);
+  justify-content: center;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+}
+
+.flz-button:focus-visible {
+  box-shadow: var(--ring-focus);
+  outline: none;
+}
+
+.flz-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.flz-button:hover:not(:disabled) {
+  background: var(--brand-solid-hover);
+}
+
+/* Inter's ascent overshoots its descent, so centring the em box leaves the
+   painted glyphs ~1px above the box centre. The top/bottom padding bias
+   re-centres the ink — verified by measuring painted pixel rows, not font
+   metrics. */
+.flz-button--sm {
+  font-size: var(--font-sm);
+  min-height: 36px;
+  padding: calc(0.45rem + 0.5px) 0.85rem calc(0.45rem - 0.5px);
+}
+
+.flz-button--md {
+  font-size: var(--font-md);
+  min-height: var(--touch-min);
+  padding: calc(0.6rem + 1px) 1.1rem calc(0.6rem - 1px);
+}
+
+.flz-button--lg {
+  font-size: var(--font-lg);
+  min-height: 52px;
+  padding: calc(0.75rem - 0.5px) 1.4rem calc(0.75rem + 0.5px);
+}
+
+.flz-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.flz-button--secondary {
+  background: var(--surface-raised);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.flz-button--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+/* The one hover language for neutral interactive elements on the content
+   canvas — buttons, segmented options, dropdown rows, menu items: a quiet
+   neutral fill, so a pointer passing over a list does not flash it in a
+   colour. Solid semantic fills keep their own hover styles. */
+.flz-button--secondary:hover:not(:disabled),
+.flz-button--ghost:hover:not(:disabled),
+.flz-segmented-option:hover:not(:disabled):not([aria-pressed='true']),
+.flz-dropdown-option:hover:not([aria-checked='true'], [aria-selected='true']),
+.flz-palette-option:hover,
+.flz-menu-item:is(a, button):hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+/* And one chosen state: the neutral fill, with the accent marking which —
+   as an edge on a toggle, and as a rail down a row's leading edge, the way
+   the sidebar marks the current screen. Each control uses the ARIA its role
+   calls for — `aria-pressed` for a toggle button, `aria-checked` for a radio
+   menu item, `aria-selected` for a listbox option — but they mean the same
+   thing and look the same. */
+.flz-segmented-option[aria-pressed='true'],
+.flz-dropdown-option:is([aria-checked='true'], [aria-selected='true']) {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.flz-segmented-option[aria-pressed='true'] {
+  border-color: var(--accent-solid);
+}
+
+.flz-dropdown-option:is([aria-checked='true'], [aria-selected='true']) {
+  box-shadow: inset 3px 0 0 var(--accent-solid);
+}
+
+.flz-button--accent {
+  background: var(--accent-solid);
+  color: var(--text-on-accent);
+}
+
+.flz-button--accent:hover:not(:disabled) {
+  background: var(--accent-solid-hover);
+}
+
+.flz-button--warning {
+  background: var(--warning);
+  color: var(--text-on-warning);
+}
+
+.flz-button--warning:hover:not(:disabled) {
+  background: var(--warning);
+  filter: brightness(1.1);
+}
+
+.flz-button--danger {
+  background: var(--negative-solid);
+  color: var(--text-on-negative);
+}
+
+.flz-button--danger:hover:not(:disabled) {
+  background: var(--negative-solid);
+  filter: brightness(0.9);
+}
+
+/* Chrome CTAs — only on the chrome (header, footer, banner), in the chrome's
+   own accent. Both settle on the accent's hover tone. */
+.flz-button--chrome-solid {
+  background: var(--chrome-accent);
+  border-color: var(--chrome-accent);
+  color: var(--text-on-chrome-accent);
+  letter-spacing: 0.02em;
+}
+
+.flz-button--chrome-solid:hover:not(:disabled) {
+  background: var(--chrome-accent-hover);
+  border-color: var(--chrome-accent-hover);
+  color: var(--text-on-chrome-accent);
+}
+
+.flz-button--chrome-outline {
+  background: transparent;
+  border-color: var(--chrome-accent);
+  color: var(--chrome-accent);
+}
+
+.flz-button--chrome-outline:hover:not(:disabled) {
+  background: var(--chrome-accent-hover);
+  border-color: var(--chrome-accent-hover);
+  color: var(--text-on-chrome-accent);
+}
+
+/* ══ Raised surfaces ══ */
+/* Everything that lifts off the canvas is the same surface — one declaration,
+   so a card, a panel, a toast and a dialog can never drift apart. Each adds
+   only its own radius, geometry and shadow weight below. */
+
+.flz-card,
+.flz-panel,
+.flz-toast,
+.flz-modal-surface {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ══ Cards ══ */
+
+/* Cards are flex columns so a heading, body copy and an action can never sit
+   flush against each other — every direct child gets the same vertical rhythm. */
+.flz-card {
+  border-radius: var(--radius-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+}
+
+/* Whole-card link: shadow-lift on hover, text colors untouched. */
+.flz-card--link {
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s;
+}
+
+.flz-card--link:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.flz-card > h3 {
+  font-size: var(--font-lg);
+}
+
+.flz-card > p {
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+}
+
+/* ══ Tiles ══ */
+/* A figure under its label, raised off the canvas. Its rows are fixed —
+   label, figure, body, foot — and the body takes the slack, so tiles in one
+   row line up and their feet sit on one line whatever each holds. The top
+   edge takes the tile's tone (`data-tone`); a tile that is a link lifts. */
+.flz-tile {
+  --tile-edge: var(--border-default);
+
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  min-width: 0;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  position: relative;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+
+/* The tone edge: laid over the top border, so hover and focus change only the
+   shadow beneath it. Positioned, it takes no cell of the tile's grid. */
+.flz-tile::before {
+  background: var(--tile-edge);
+  content: '';
+  height: 3px;
+  inset: -1px -1px auto;
+  position: absolute;
+}
+
+.flz-tile[data-tone='positive'] {
+  --tile-edge: var(--positive);
+}
+
+.flz-tile[data-tone='warning'] {
+  --tile-edge: var(--warning);
+}
+
+.flz-tile[data-tone='negative'] {
+  --tile-edge: var(--negative);
+}
+
+a.flz-tile:hover {
+  border-color: var(--accent-solid);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+a.flz-tile:focus-visible {
+  box-shadow: var(--ring-focus);
+  outline: none;
+}
+
+/* The foot: a link or a count of what the tile leaves out, on the tile's
+   bottom line. */
+.flz-tile-foot {
+  font-size: var(--font-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.flz-tile:hover {
+    transform: none;
+  }
+}
+
+/* ══ Figures that fit ══ */
+/* A figure that shrinks with its holder down to a legible floor and is cut
+   rather than wrapped or spilled. The holder is the size container; the site
+   puts the full value in the value's `title`. A unit beside the number is set
+   small, so the number keeps the room. */
+.flz-figure-fit {
+  align-items: baseline;
+  container-type: inline-size;
+  display: flex;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.flz-figure-value {
+  font-size: clamp(var(--font-lg), 16cqi, var(--font-2xl));
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flz-figure-unit {
+  color: var(--text-secondary);
+  flex: none;
+  font-size: var(--font-xs);
+  white-space: nowrap;
+}
+
+/* An aside that has to be read before what follows it: a raised note with the
+   accent down its leading edge. */
+.flz-callout {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-solid);
+  border-radius: var(--radius-surface);
+  color: var(--text-secondary);
+  padding: var(--space-3) var(--space-4);
+}
+
+.flz-callout strong {
+  color: var(--text-primary);
+}
+
+/* ══ Pills and badges ══ */
+/* The same small status shape twice over: a pill is the outlined, uppercase
+   marketing form and a badge the filled, sentence-case form a data table
+   wants. One base, one set of semantic variants. */
+
+.flz-pill,
+.flz-badge {
+  align-items: center;
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  gap: var(--space-1);
+}
+
+.flz-pill {
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.6rem;
+  text-transform: uppercase;
+}
+
+/* Only the outlined form carries an edge. */
+.flz-pill--positive {
+  border-color: var(--positive);
+}
+
+.flz-pill--warning {
+  border-color: var(--warning);
+}
+
+.flz-pill--negative {
+  border-color: var(--negative);
+}
+
+/* A tag in code's own voice: a keyword, a flag, an identifier. */
+.flz-chip {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  padding: 0.15rem 0.5rem;
+}
+
+/* ══ Facts (definition-list stat grid) ══ */
+
+.flz-facts {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.flz-facts dd {
+  font-family: var(--font-display);
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.flz-facts dd > small {
+  color: var(--text-muted);
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--font-sm);
+  font-weight: 400;
+}
+
+/* ══ Chrome: bars ══ */
+/* A marketing header and a console topbar share one bar layout. The header is
+   chrome and meets what is below it by its colour alone; the console topbar
+   sits on the page (see Shell). */
+
+.flz-header,
+.flz-topbar {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+}
+
+/* The header is flat chrome and runs straight into the page below it. It
+   sits one notice-height down while a .flz-notice is on the page. */
+.flz-header {
+  background: var(--purple-chrome);
+  height: 56px;
+  padding: 0 1rem;
+  position: sticky;
+  top: var(--notice-height);
+  z-index: 100;
+}
+
+.flz-brand {
+  align-items: center;
+  color: var(--text-on-chrome);
+  display: flex;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.flz-brand svg {
+  color: var(--chrome-accent);
+  height: 26px;
+  width: 26px;
+}
+
+/* A square logo painted through as a mask in the logo's own ink — the dark
+   mark in light, white in dark, the only two colours the logo files come in.
+   The site sets the image (`mask-image`) and the height. */
+.flz-logo {
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  aspect-ratio: 1;
+  background: var(--logo-ink);
+  display: block;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.flz-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.flz-nav {
+  align-items: center;
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* A chrome navigation destination, whether it sits in a horizontal header or
+   a vertical rail. The accent marks hover and active: pink on the chrome sat
+   too close to it to read as a separate control. Each form supplies its own edge —
+   an underline for the header, a left rail for the sidebar. */
+.flz-nav-link,
+.flz-sidebar-link {
+  color: var(--text-on-chrome);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.flz-nav-link:hover,
+.flz-sidebar-link:hover {
+  background: var(--purple-chrome-raised);
+  color: var(--chrome-accent);
+}
+
+.flz-nav-link.active,
+.flz-nav-link[aria-current],
+.flz-sidebar-link[aria-current] {
+  color: var(--chrome-accent);
+}
+
+.flz-nav-link {
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.85rem 0.3rem;
+}
+
+.flz-nav-link.active,
+.flz-nav-link[aria-current] {
+  border-bottom-color: var(--chrome-accent);
+}
+
+/* A chrome button: an icon on its own (theme toggle, hamburger) or an icon
+   with a short label (an account or scope menu's trigger). The minimum box is
+   the touch target for the icon-only case; the inline padding is what keeps a
+   labelled one from reading as cramped. */
+.flz-chrome-icon-btn {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--text-on-chrome);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: var(--space-2);
+  justify-content: center;
+  min-height: 36px;
+  min-width: 36px;
+  padding-inline: var(--space-2);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.flz-chrome-icon-btn:hover {
+  background: var(--purple-chrome-raised);
+  color: var(--chrome-accent);
+}
+
+.flz-chrome-icon-btn svg {
+  height: 18px;
+  width: 18px;
+}
+
+/* The header's band deepens toward its right end past the raised tone, so a
+   fixed hover fill vanishes there. The hover tints whichever shade of the
+   gradient sits under the control instead. */
+.flz-header .flz-nav-link:hover,
+.flz-header .flz-chrome-icon-btn:hover,
+[data-theme='light'] .flz-topbar .flz-chrome-icon-btn:hover {
+  background: color-mix(in srgb, var(--text-on-chrome) 10%, transparent);
+}
+
+/* The theme toggle shows the theme it would switch to. */
+[data-theme='dark'] .flz-theme-moon,
+[data-theme='light'] .flz-theme-sun {
+  display: none;
+}
+
+/* Dropdown / mobile-menu surface hanging off the chrome. */
+.flz-chrome-menu {
+  background: var(--purple-chrome);
+  border: 1px solid var(--purple-chrome-border);
+  border-radius: 0 0 var(--radius-surface) var(--radius-surface);
+  border-top: none;
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-3);
+}
+
+.flz-chrome-menu .flz-nav-link {
+  align-items: center;
+  border-bottom: none;
+  border-radius: var(--radius-control);
+  display: flex;
+  gap: var(--space-2);
+  padding: 0.6rem 0.85rem;
+}
+
+/* The page's border tone all but vanishes on the chrome, so the line is drawn
+   from the chrome's own ink. */
+.flz-chrome-menu .flz-menu-sep {
+  background: color-mix(in srgb, var(--text-on-chrome) 20%, transparent);
+  margin: var(--space-2) 0.85rem;
+}
+
+/* Header collapses to hamburger + panel below the desktop breakpoint. */
+.flz-hamburger {
+  display: none;
+}
+
+@media (width <= 1023px) {
+  .flz-header .flz-nav {
+    display: none;
+  }
+
+  .flz-hamburger {
+    display: inline-flex;
+  }
+
+  .flz-mobile-panel {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+  }
+
+  .flz-mobile-panel[hidden] {
+    display: none;
+  }
+}
+
+/* ══ Chrome: footer ══ */
+
+.flz-footer {
+  background: var(--purple-chrome);
+  border-top: 1px solid var(--purple-chrome-border);
+  color: var(--text-on-chrome-muted);
+  margin-top: auto;
+}
+
+.flz-footer-inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1400px;
+  padding: 1.1rem 1.25rem;
+}
+
+/* The chrome's own links. A panel hanging off the chrome — an account menu, a
+   scope picker — is drawn on the content canvas and keeps the canvas ink, so
+   the chrome rule stops at its edge. */
+.flz-footer a:not(.flz-menu-item),
+.flz-topbar a:not(.flz-menu-item) {
+  color: var(--text-on-chrome);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.flz-footer a:not(.flz-menu-item):hover,
+.flz-topbar a:not(.flz-menu-item):hover {
+  color: var(--chrome-accent);
+}
+
+.flz-footer .flz-brand-name {
+  color: var(--chrome-accent);
+  font-size: 0.95rem;
+}
+
+.flz-footer-tagline {
+  color: var(--text-on-chrome-muted);
+  font-size: var(--font-sm);
+}
+
+.flz-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  gap: var(--space-4);
+}
+
+.flz-footer-links a {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.flz-footer-copy {
+  font-size: var(--font-sm);
+}
+
+/* ══ Notice bar ══ */
+/* A gold announcement bar stuck above the header. Its height is fixed so
+   everything sized against the chrome can count on --notice-height; a phone
+   gets room for the text to wrap to two lines. */
+
+:root {
+  --notice-height: 0px;
+}
+
+:root:has(.flz-notice) {
+  --notice-height: 44px;
+}
+
+@media (width <= 599px) {
+  :root:has(.flz-notice) {
+    --notice-height: 56px;
+  }
+}
+
+.flz-notice {
+  align-items: center;
+  background: var(--gold);
+  color: var(--text-on-gold);
+  display: flex;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  height: var(--notice-height);
+  justify-content: center;
+  padding-inline: var(--space-7);
+  position: sticky;
+  text-align: center;
+  text-wrap: balance;
+  top: 0;
+  z-index: 101;
+}
+
+.flz-notice p {
+  margin: 0;
+}
+
+.flz-notice-close {
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  padding: var(--space-1);
+  position: absolute;
+  right: var(--space-2);
+}
+
+.flz-notice-close:hover {
+  background: color-mix(in srgb, var(--text-on-gold) 12%, transparent);
+}
+
+.flz-notice-close:focus-visible {
+  outline: 2px solid var(--text-on-gold);
+  outline-offset: 1px;
+}
+
+.flz-notice-close svg {
+  height: 16px;
+  width: 16px;
+}
+
+/* ══ Bands ══ */
+/* A full-bleed section that breaks the canvas rhythm with a color of its
+   own. Headings and labels take the band's ink; supporting copy takes its
+   muted ink (--band-muted, for a site's own band content too). */
+
+.flz-band {
+  padding-block: var(--space-8);
+}
+
+.flz-band :is(.flz-label, h2) {
+  color: inherit;
+}
+
+.flz-band .flz-section-head > p {
+  color: var(--band-muted);
+}
+
+.flz-band--gold {
+  --band-muted: color-mix(in oklab, var(--text-on-gold), var(--gold) 25%);
+  background: var(--gold);
+  color: var(--text-on-gold);
+}
+
+/* The other theme's chrome: stands off the page in either theme, while a
+   card on it keeps the page's own colors. */
+.flz-band--inverse {
+  --band-muted: color-mix(in oklab, var(--text-on-accent), var(--chrome-inverse) 30%);
+  background: var(--chrome-inverse);
+  color: var(--text-on-accent);
+}
+
+/* ══ Tabs ══ */
+/* Markup contract (behavior in ../js/tabs.js):
+   <div data-flz-tabs>
+     <div class="flz-tablist" role="tablist" aria-label="...">
+       <button class="flz-tab" role="tab" id="t1" aria-controls="p1"
+               aria-selected="true">…</button>
+     </div>
+     <div class="flz-tabpanel" role="tabpanel" id="p1" aria-labelledby="t1">…</div>
+   </div>
+
+   The same strip twice over. `.flz-tablist`/`.flz-tab` show and hide panels in
+   one page and mark the chosen one `aria-selected`; `.flz-tabstrip`/
+   `.flz-tabstrip-link` are anchors to sibling routes, so the browser navigates
+   and the marking is `aria-current`. Same appearance, different mechanism —
+   sharing the declaration keeps them from drifting apart. */
+
+.flz-tablist,
+.flz-tabstrip {
+  border-bottom: 1px solid var(--border-default);
+  display: flex;
+  gap: var(--space-1);
+}
+
+.flz-tab,
+.flz-tabstrip-link {
+  background: transparent;
+  border: none;
+  /* The accent marks active, matching the chrome nav; sits on the tablist rule. */
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  margin-bottom: -1px;
+  padding: 0.45rem 0.85rem;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.flz-tab:hover,
+.flz-tabstrip-link:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.flz-tab[aria-selected='true'],
+.flz-tabstrip-link[aria-current] {
+  border-bottom-color: var(--accent-solid);
+  color: var(--text-primary);
+}
+
+.flz-tabpanel {
+  padding-top: var(--space-4);
+}
+
+.flz-tabpanel[hidden] {
+  display: none;
+}
+
+/* ══ Accordion (no JS: native <details>) ══ */
+
+details.flz-accordion {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+}
+
+details.flz-accordion > summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-weight: 600;
+  gap: var(--space-3);
+  justify-content: space-between;
+  list-style: none;
+  padding: var(--space-3) var(--space-4);
+}
+
+details.flz-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.flz-accordion > summary::after {
+  color: var(--text-muted);
+  content: '+';
+  font-family: var(--font-mono);
+}
+
+details.flz-accordion[open] > summary::after {
+  content: '−';
+}
+
+details.flz-accordion > :not(summary) {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/* ══ Relay graph ══ */
+/* How Flezha draws a relay: plugins, tasklets, cells and runners as nodes,
+   messages as dots riding wires. A site lays the SVG out; these give each
+   role its shape and colour, so every Flezha surface draws a relay alike. */
+
+.flz-graph-wire {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+}
+
+.flz-graph-wire--state {
+  stroke-dasharray: 2 4;
+}
+
+.flz-graph-wire--fail {
+  stroke: var(--negative);
+  stroke-opacity: 1;
+  stroke-dasharray: 4 4;
+}
+
+.flz-graph-dot {
+  fill: var(--accent-solid);
+}
+
+.flz-graph-dot--retry {
+  fill: var(--warning);
+}
+
+.flz-graph-dot--fail {
+  fill: var(--negative);
+}
+
+.flz-graph-node rect {
+  stroke-width: 1.5;
+}
+
+.flz-graph-node--plugin rect {
+  fill: var(--code-ground);
+  stroke: var(--border-default);
+}
+
+.flz-graph-node--plugin text {
+  fill: var(--text-secondary);
+}
+
+.flz-graph-node--tasklet rect {
+  fill: var(--surface-raised);
+  stroke: var(--text-brand);
+}
+
+.flz-graph-node--tasklet text {
+  fill: var(--text-primary);
+}
+
+.flz-graph-node--cells rect,
+.flz-graph-node--state rect {
+  fill: var(--code-ground);
+  stroke: var(--text-brand);
+  stroke-dasharray: 3 3;
+}
+
+.flz-graph-node--state text {
+  fill: var(--text-secondary);
+}
+
+.flz-graph-cell {
+  fill: var(--surface-raised);
+  stroke: var(--border-default);
+}
+
+.flz-graph-mark--cell rect {
+  fill: var(--accent-solid);
+}
+
+.flz-graph-mark--tick circle {
+  fill: var(--positive);
+}
+
+.flz-graph-mark--fail circle,
+.flz-graph-mark--undo circle {
+  fill: var(--negative);
+}
+
+.flz-graph-mark path {
+  fill: none;
+  stroke: var(--surface-base);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.flz-graph-note {
+  fill: var(--text-muted);
+}
+
+.flz-graph-legend {
+  color: var(--code-punctuation);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-xs);
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+}
+
+.flz-graph-legend li {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.flz-graph-legend span {
+  border: 1.5px solid;
+  display: inline-block;
+}
+
+.flz-graph-legend-plugin {
+  height: 0.8rem;
+  background: var(--code-ground);
+  border-color: var(--border-default);
+  border-radius: 999px;
+  width: 1.4rem;
+}
+
+.flz-graph-legend-tasklet {
+  height: 0.8rem;
+  background: var(--surface-raised);
+  border-color: var(--text-brand);
+  border-radius: var(--radius-control);
+  width: 1.4rem;
+}
+
+.flz-graph-legend-dot {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  border-radius: 50%;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.flz-graph-legend-fail {
+  background: var(--negative);
+  border-color: var(--negative);
+  border-radius: 50%;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.flz-graph-legend-tick {
+  height: 0.8rem;
+  background: var(--positive);
+  border-color: var(--positive);
+  border-radius: 50%;
+  width: 0.8rem;
+}
+
+.flz-graph-node--runner rect {
+  fill: var(--code-ground);
+  stroke: var(--border-default);
+}
+
+.flz-graph-node--runner text,
+.flz-graph-node--cell text {
+  fill: var(--text-secondary);
+}
+
+.flz-graph-node--cell rect {
+  fill: var(--surface-raised);
+  stroke: var(--border-default);
+  transition: fill 0.4s;
+}
+
+.flz-graph-node--cell.is-lit rect {
+  animation: flz-graph-lit 1.2s ease-out;
+}
+
+@keyframes flz-graph-lit {
+  from {
+    fill: var(--accent-solid);
+  }
+}
+
+.flz-graph-node--dead rect {
+  stroke: var(--negative);
+  stroke-dasharray: 4 4;
+}
+
+.flz-graph-node--dead text {
+  fill: var(--negative);
+  text-decoration: line-through;
+}
+
+.flz-graph-node--recovering rect {
+  stroke: var(--warning);
+}
+
+.flz-graph-node.is-new {
+  animation: flz-terminal-in 0.5s ease-out both;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   App layer — the data-dense vocabulary a Flezha console runs on.
+
+   The shell (sidebar + topbar) is chrome, so it draws only on the
+   --purple-chrome*, --text-on-chrome* and --chrome-accent tokens. Everything
+   inside it sits on the content canvas.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══ Shell ══ */
+
+/* Only the rail is chrome. The topbar belongs to the page beside it, so rail
+   and topbar do not join into one frame around the content. */
+.flz-app {
+  --tabbar-height: 56px;
+  --topbar-height: 56px;
+  background: var(--purple-chrome);
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.flz-app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The scrolling content area, so the shell around it can stay fixed while only
+   this sheet moves. */
+.flz-canvas {
+  background: var(--surface-sheet);
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+}
+
+/* On a data screen a link is nearly always an identifier — a relay, a
+   namespace, a runner — read far more often than followed. It takes the
+   text's ink and shows the accent only under the pointer, so a table of them
+   is not a wall of colour. No specificity of its own, so a component that
+   colours its links keeps its colour. */
+:where(.flz-canvas) a {
+  color: var(--text-primary);
+}
+
+:where(.flz-canvas) a:hover {
+  color: var(--accent-solid);
+}
+
+/* The rail and the topbar are one flat chrome surface, so no line divides
+   them or the rail's own parts. */
+.flz-sidebar {
+  background: var(--purple-chrome);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 15rem;
+}
+
+/* As tall as the topbar, so the two bars' bottom edges meet in one line. */
+.flz-sidebar-brand {
+  align-items: center;
+  display: flex;
+  min-height: var(--topbar-height);
+  padding: 0 var(--space-4);
+}
+
+.flz-sidebar-brand img,
+.flz-sidebar-brand svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.flz-sidebar-brand .flz-logo {
+  height: 34px;
+}
+
+.flz-sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+/* The heading over a group of destinations, stating what the group is scoped
+   to. It stays quieter than the destinations it groups, and takes the accent at
+   full strength when the current destination sits inside it, so the scope in
+   force reads off the rail without tracing which link is marked. */
+.flz-sidebar-section {
+  color: var(--text-on-chrome-muted);
+  display: flex;
+  font-size: 0.7rem;
+  font-weight: 600;
+  gap: var(--space-2);
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  padding: var(--space-5) var(--space-3) var(--space-1);
+  text-transform: uppercase;
+}
+
+.flz-sidebar-section:first-child {
+  padding-top: 0;
+}
+
+.flz-sidebar-section[data-current] {
+  color: var(--chrome-accent);
+  opacity: 1;
+}
+
+/* An identifier named inside a heading or a stat term keeps its own casing — a
+   namespace or relay class is spelled the way the controller spells it. */
+.flz-sidebar-section .flz-num,
+.flz-stat > dt.flz-num {
+  text-transform: none;
+}
+
+
+/* The current destination is marked by an accent bar on its left edge, a faint
+   accent wash and bold text. A hover is only a light tint, so it never competes
+   with that mark. */
+.flz-sidebar-link {
+  align-items: center;
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-control);
+  display: flex;
+  font-size: var(--font-chrome);
+  gap: var(--space-3);
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+}
+
+.flz-sidebar-link svg {
+  flex-shrink: 0;
+  height: 18px;
+  width: 18px;
+}
+
+.flz-sidebar-link:hover {
+  background: color-mix(in oklab, var(--purple-chrome), var(--text-on-chrome) 6%);
+}
+
+.flz-sidebar-link[aria-current] {
+  background: color-mix(in oklab, var(--chrome-accent) 9%, transparent);
+  border-left-color: var(--chrome-accent);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  font-weight: 700;
+}
+
+/* Forced colors paint even a transparent border, so the rest are hidden in
+   the ground's color, and the current one takes the system highlight. */
+@media (forced-colors: active) {
+  .flz-sidebar-link {
+    border-left-color: Canvas;
+  }
+
+  .flz-sidebar-link[aria-current] {
+    border-left-color: Highlight;
+  }
+}
+
+/* What sits under the rail, and what stands in for a group of destinations
+   that has no scope to point at yet. */
+.flz-sidebar-foot,
+.flz-sidebar-hint {
+  color: var(--text-on-chrome-muted);
+  font-size: var(--font-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.flz-topbar {
+  background: var(--surface-sheet);
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-on-chrome);
+  flex-shrink: 0;
+  font-size: var(--font-chrome);
+  justify-content: space-between;
+  min-height: var(--topbar-height);
+  padding: var(--space-2) var(--space-5);
+}
+
+.flz-topbar-muted {
+  color: var(--text-on-chrome-muted);
+}
+
+/* The topbar's two clusters of controls. */
+.flz-topbar-group {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* The shell has three modes: desk (1024px and wider) with the rail beside the
+   content, compact (600-1023px) and phone, where the rail is a drawer. A part
+   marked `data-shell-at` shows only in the modes it names. */
+@media (width >= 1024px) {
+  [data-shell-at]:not([data-shell-at~='desk']) {
+    display: none;
+  }
+}
+
+@media (600px <= width < 1024px) {
+  [data-shell-at]:not([data-shell-at~='compact']) {
+    display: none;
+  }
+}
+
+@media (width < 600px) {
+  [data-shell-at]:not([data-shell-at~='phone']) {
+    display: none;
+  }
+}
+
+/* Below desk width the rail would take a third of the content's room, so it
+   becomes a drawer over the page, opened from a menu control; the page
+   scrolls as a whole under a one-row topbar, so a phone browser can fold its
+   own bars away. */
+@media (width < 1024px) {
+  .flz-app {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .flz-app-main {
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .flz-canvas {
+    overflow: visible;
+    padding-inline: max(var(--space-4), env(safe-area-inset-left)) max(var(--space-4), env(safe-area-inset-right));
+  }
+
+  .flz-topbar {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    min-height: calc(var(--topbar-height) + env(safe-area-inset-top));
+    padding: calc(var(--space-1) + env(safe-area-inset-top)) max(var(--space-3), env(safe-area-inset-right)) var(--space-1) max(var(--space-3), env(safe-area-inset-left));
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .flz-topbar-group {
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+  }
+
+  .flz-topbar-group:first-child {
+    flex: 1 1 auto;
+  }
+
+  .flz-sidebar {
+    bottom: 0;
+    left: 0;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+    position: fixed;
+    top: 0;
+    transform: translateX(-100%);
+    transition:
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
+    visibility: hidden;
+    width: min(20rem, 85vw);
+    z-index: 40;
+  }
+
+  .flz-app[data-nav-open] .flz-sidebar {
+    box-shadow: var(--shadow-lg);
+    transform: none;
+    transition: transform 0.2s ease;
+    visibility: visible;
+  }
+
+  .flz-app[data-nav-open]::before {
+    background: var(--scrim);
+    content: '';
+    inset: 0;
+    position: fixed;
+    z-index: 39;
+  }
+
+  /* The page is the scroller here, and must hold still behind the drawer. */
+  html:has(.flz-app[data-nav-open]) {
+    overflow: hidden;
+  }
+}
+
+/* Forced colours drop the drawer's shadow, so an edge stands in for it. */
+@media (width < 1024px) and (forced-colors: active) {
+  .flz-app[data-nav-open] .flz-sidebar {
+    border-right: 1px solid CanvasText;
+  }
+}
+
+@media (width < 1024px) and (prefers-reduced-motion: reduce) {
+  .flz-sidebar,
+  .flz-app[data-nav-open] .flz-sidebar {
+    transition: none;
+  }
+}
+
+/* A phone's main destinations sit under the thumb, in a bar along the bottom
+   edge clear of the home indicator. It is the rail's phone form, so it is
+   chrome, and marks the current place as the rail does, on its leading edge. */
+.flz-tabbar {
+  background: var(--purple-chrome);
+  border-top: 1px solid var(--purple-chrome-border);
+  bottom: 0;
+  display: flex;
+  left: 0;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  position: fixed;
+  right: 0;
+  z-index: 20;
+}
+
+.flz-tabbar-item {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-top: 3px solid transparent;
+  color: var(--text-on-chrome);
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  gap: 2px;
+  justify-content: center;
+  min-height: var(--tabbar-height);
+  min-width: 0;
+  padding: var(--space-1);
+  position: relative;
+  text-decoration: none;
+}
+
+.flz-tabbar-item svg {
+  height: 22px;
+  width: 22px;
+}
+
+.flz-tabbar-item[aria-current] {
+  border-top-color: var(--chrome-accent);
+  color: var(--chrome-accent);
+  font-weight: 700;
+}
+
+/* A count on an icon control rides the corner of its icon. */
+.flz-corner-badge {
+  left: calc(50% + 4px);
+  position: absolute;
+  top: var(--space-1);
+}
+
+@media (forced-colors: active) {
+  .flz-tabbar-item {
+    border-top-color: Canvas;
+  }
+
+  .flz-tabbar-item[aria-current] {
+    border-top-color: Highlight;
+  }
+}
+
+@media (width < 600px) {
+  .flz-canvas {
+    padding-bottom: calc(var(--space-5) + var(--tabbar-height) + env(safe-area-inset-bottom));
+  }
+}
+
+/* A finger needs a 44px target. Only the console's shell: a site's own
+   header keeps its own sizes. */
+@media (pointer: coarse) {
+  .flz-app .flz-chrome-icon-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .flz-app .flz-button--sm {
+    min-height: 44px;
+  }
+
+  .flz-sidebar-link {
+    min-height: 44px;
+  }
+}
+
+/* Inside the shell a flash floats below the topbar, so it never covers the
+   controls at the topbar's right end. */
+.flz-app .flz-toast-stack {
+  top: calc(var(--topbar-height) + var(--space-3));
+}
+
+/* ══ Breadcrumb ══ */
+/* Where a screen sits, in words. Ancestors are links; the last crumb is plain
+   text carrying `aria-current`, which is both the marking and the styling
+   hook. */
+
+.flz-breadcrumb {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-sm);
+  gap: var(--space-2);
+}
+
+.flz-breadcrumb-item {
+  color: var(--text-secondary);
+}
+
+.flz-breadcrumb-item:hover {
+  color: var(--text-primary);
+}
+
+.flz-breadcrumb-item[aria-current] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.flz-breadcrumb-sep {
+  color: var(--text-muted);
+}
+
+/* ══ Panels ══ */
+
+.flz-panel {
+  border-radius: var(--radius-surface);
+}
+
+/* A seam bar across a surface: a panel's head, a dialog's head or its foot.
+   Each supplies the edge it sits on. */
+.flz-panel-head,
+.flz-modal-head,
+.flz-modal-foot {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.flz-panel-head,
+.flz-modal-head {
+  border-bottom: 1px solid var(--border-default);
+  justify-content: space-between;
+}
+
+.flz-panel-head {
+  flex-wrap: wrap;
+}
+
+.flz-panel-title {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.flz-panel-body,
+.flz-modal-body {
+  padding: var(--space-4);
+}
+
+/* A panel that folds. The title becomes the control — a button, so it is
+   focusable and can report `aria-expanded` — while whatever else the head
+   carries stays its own control beside it. Shut, the head drops the seam it
+   would otherwise draw against a body that is not there. */
+.flz-panel-fold {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-control);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: var(--space-2);
+  margin-inline-start: calc(var(--space-1) * -1);
+  padding: var(--space-1);
+  text-align: left;
+}
+
+.flz-panel-fold:hover {
+  background: var(--surface-hover);
+}
+
+.flz-panel[data-open='false'] > .flz-panel-head {
+  border-bottom: none;
+}
+
+.flz-fold-mark {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.flz-panel-fold[aria-expanded='true'] .flz-fold-mark {
+  transform: rotate(90deg);
+}
+
+/* ══ Tables ══ */
+
+.flz-table {
+  border-collapse: collapse;
+  font-size: var(--font-sm);
+  width: 100%;
+}
+
+.flz-table th {
+  border-bottom: 1px solid var(--border-default);
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Row rules are the subtle hairline; the header keeps the stronger one, so a
+   long table reads as rows under a heading rather than a stack of boxes. */
+.flz-table td {
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: var(--space-3) var(--space-4);
+}
+
+.flz-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.flz-table td:first-child {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Identifiers and figures: monospace with tabular figures so columns of them
+   line up digit-for-digit. Also usable outside a table. */
+.flz-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══ Stats ══ */
+
+.flz-stats {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+/* A figure that brings its own tile, for a summary strip sitting on a panel
+   rather than in a bare grid. */
+.flz-stat--boxed {
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* A term with no spaces, such as an identifier, breaks inside its tile rather
+   than running past it. */
+.flz-stat > dt {
+  overflow-wrap: anywhere;
+}
+
+/* `:where()` keeps the figure's own ink at class specificity, so a site can
+   swap it for a semantic colour with a plain utility class and no !important. */
+.flz-stat > :where(dd) {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-xl);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  margin-top: var(--space-1);
+}
+
+/* ══ Meter ══ */
+/* How full something is: a quota, a buffer. The fill's width is the data, so
+   the site sets it inline. */
+
+.flz-meter {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-control);
+  height: 6px;
+  overflow: hidden;
+}
+
+.flz-meter-fill {
+  background: var(--brand-solid);
+  height: 100%;
+}
+
+.flz-meter--warning .flz-meter-fill {
+  background: var(--warning);
+}
+
+.flz-meter--negative .flz-meter-fill {
+  background: var(--negative);
+}
+
+/* ══ Empty states ══ */
+
+.flz-empty {
+  color: var(--text-secondary);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+}
+
+.flz-empty > svg,
+.flz-empty > .flz-empty-icon {
+  color: var(--text-muted);
+  margin: 0 auto var(--space-3);
+}
+
+.flz-empty > p + p {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  margin-top: var(--space-1);
+}
+
+/* ══ Code ══ */
+/* Highlighted code and payloads share one block. A highlighter that emits
+   inline colors should read them from the --code-* roles in tokens.css. */
+
+.flz-code {
+  background: var(--code-ground);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  color: var(--code-ink);
+  display: block;
+  font-family: monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: var(--space-4) var(--space-5);
+}
+
+/* A payload, token or schema whose long lines must stay in view. */
+.flz-code--wrap {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.flz-code-caption {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  margin-top: var(--space-3);
+}
+
+/* A command to copy: the code and its copy button wear the other theme's
+   chrome, so they stand off a band or the page in either theme. The command
+   selects as one piece, so a drag across it copies exactly the command — no
+   button, no announcement, no trailing line break. */
+.flz-command {
+  display: flex;
+  font-size: var(--font-sm);
+}
+
+.flz-command :is(code, button) {
+  background: var(--chrome-inverse);
+  border: 1px solid var(--purple-chrome-border);
+  border-radius: var(--radius-control);
+  color: var(--text-on-accent);
+}
+
+.flz-command code {
+  font-family: var(--font-mono);
+  padding: 0.2rem 0.5rem;
+  user-select: all;
+}
+
+.flz-command :is(button, [role='status']) {
+  user-select: none;
+}
+
+.flz-command button {
+  border-left: 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  cursor: pointer;
+  padding: 0 0.45rem;
+}
+
+/* Once the copy button shows, the two join into one seamless chip. */
+.flz-command code:has(+ button:not([hidden])) {
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+  border-right: 0;
+}
+
+.flz-command button:hover {
+  background: color-mix(in oklab, var(--chrome-inverse), var(--text-on-accent) 15%);
+}
+
+.flz-command svg {
+  display: block;
+  height: 1.1em;
+  width: 1.1em;
+}
+
+.flz-command button[data-copied] .flz-icon-copy,
+.flz-command button:not([data-copied]) .flz-icon-copied {
+  display: none;
+}
+
+/* A terminal window: a titled head over a monospace transcript, on the code
+   ground. A code block inside it gives up its own frame. */
+.flz-terminal {
+  background: var(--code-ground);
+  border: 1px solid var(--purple-chrome-border);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.flz-terminal .flz-code {
+  border: 0;
+  border-radius: 0;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.flz-terminal-head {
+  align-items: center;
+  border-bottom: 1px solid var(--purple-chrome-border);
+  color: var(--code-punctuation);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  justify-content: space-between;
+  letter-spacing: 0.04em;
+  padding: var(--space-2) var(--space-4);
+  text-transform: uppercase;
+}
+
+.flz-terminal-body {
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  padding: var(--space-4) var(--space-5);
+}
+
+/* Lines arrive one by one; a site sets per-line delays inline, and the
+   reduced-motion guard in base.css overrides them, so the transcript then
+   appears at once. */
+.flz-terminal-line {
+  animation: flz-terminal-in 0.35s ease-out both;
+  white-space: pre;
+}
+
+.flz-terminal-prompt {
+  color: var(--code-function);
+}
+
+@keyframes flz-terminal-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ══ Badges ══ */
+/* Status in a table cell: a subtle tint per outcome, and the plain neutral
+   badge for a state that is no outcome at all. Brand and accent are never a
+   status, so neither has a badge. */
+
+.flz-badge {
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding: 0.1rem 0.55rem;
+  white-space: nowrap;
+}
+
+.flz-pill--positive,
+.flz-badge--positive {
+  background: var(--positive-subtle);
+  color: var(--positive);
+}
+
+.flz-pill--warning,
+.flz-badge--warning {
+  background: var(--warning-subtle);
+  color: var(--warning);
+}
+
+.flz-pill--negative,
+.flz-badge--negative {
+  background: var(--negative-subtle);
+  color: var(--negative);
+}
+
+
+/* The dot inherits the badge's own ink, so a variant colors both at once. */
+.flz-badge-dot {
+  background: currentcolor;
+  border-radius: 999px;
+  flex-shrink: 0;
+  height: 0.4rem;
+  width: 0.4rem;
+}
+
+/* ══ Modal ══ */
+
+.flz-modal {
+  align-items: center;
+  /* A chrome scrim rather than neutral black: it keeps the brand behind the
+     dialog instead of a grey hole. */
+  background: color-mix(in srgb, var(--purple-chrome) 72%, transparent);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: var(--space-5);
+  position: fixed;
+  z-index: 100;
+}
+
+.flz-modal-surface {
+  animation: flz-scale-in 0.2s ease-out both;
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  overflow: hidden;
+  width: 100%;
+}
+
+@keyframes flz-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.flz-modal-title {
+  font-family: var(--font-display);
+  font-size: var(--font-lg);
+  font-weight: 600;
+}
+
+.flz-modal-body {
+  overflow-y: auto;
+}
+
+.flz-modal-foot {
+  border-top: 1px solid var(--border-default);
+  justify-content: flex-end;
+}
+
+/* ══ Toasts ══ */
+/* One recipe, two placements: in flow it is an inline notice, inside
+   .flz-toast-stack it is a floating flash message. */
+
+.flz-toast {
+  align-items: flex-start;
+  border-left: 3px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  color: var(--text-secondary);
+  display: flex;
+  font-size: var(--font-sm);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.flz-toast--positive {
+  border-left-color: var(--positive);
+}
+
+.flz-toast--negative {
+  border-left-color: var(--negative);
+}
+
+.flz-toast--warning {
+  border-left-color: var(--warning);
+}
+
+.flz-toast--info {
+  border-left-color: var(--brand-solid);
+}
+
+.flz-toast-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(24rem, calc(100vw - 2rem));
+  position: fixed;
+  right: var(--space-4);
+  top: var(--space-4);
+  z-index: 200;
+}
+
+.flz-toast-stack .flz-toast {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ══ Hidden wins ══ */
+/* A component recipe that sets `display` outranks the browser's own
+   `[hidden] { display: none }`, so an element carrying the attribute would
+   still paint. Last word in this file, so every recipe above is covered. */
+[hidden] {
+  display: none;
+}
+
+/* ══ Fields ══ */
+/* A labelled control: the label, the control base.css already skins, and the
+   hint or error under it. One block, so every form on every Flezha surface
+   stacks the same way instead of each site inventing a label class. */
+
+.flz-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.flz-field-label {
+  align-items: center;
+  color: var(--text-secondary);
+  display: flex;
+  font-size: var(--font-md);
+  font-weight: 600;
+  gap: var(--space-1);
+}
+
+.flz-field-hint {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.flz-field-error {
+  align-items: center;
+  color: var(--negative);
+  display: flex;
+  font-size: var(--font-xs);
+  gap: var(--space-1);
+}
+
+/* ══ Segmented control ══ */
+/* A short set of exclusive choices — a stream's input/output, a chart's
+   drawing mode. Sunken track, accent hover, the brand pair for the chosen one.
+   The chosen option is marked `aria-pressed`, which is both the styling hook
+   and what a screen reader needs. */
+
+.flz-segmented {
+  align-items: center;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+}
+
+.flz-segmented-option {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+  white-space: nowrap;
+}
+
+
+/* A choice or a row that cannot be taken right now. */
+.flz-segmented-option:disabled,
+.flz-dropdown-option:disabled,
+.flz-menu-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ══ Dropdown ══ */
+/* The trigger-and-panel shape behind an account switcher or an asset picker,
+   for the cases a native `select` cannot carry. The trigger takes its box from
+   base.css, so it and a `select` are the same control. Hover takes the accent
+   pair and the selected row the brand pair, so both hold AA contrast in each
+   theme. */
+
+.flz-dropdown-trigger {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.flz-dropdown {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: absolute;
+  z-index: 1000;
+}
+
+.flz-dropdown-option,
+.flz-menu-item,
+.flz-palette-option {
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: var(--font-sm);
+  gap: var(--space-2);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  transition: background-color 0.1s;
+  width: 100%;
+}
+
+/* ══ Menu ══ */
+/* The account menu: the dropdown's panel box with rows that act rather than
+   choose, so an identity line, a separator and a sign-out can sit together.
+   A row that is not interactive carries the class for its box alone, which is
+   why only anchors and buttons take the hover. */
+
+.flz-menu {
+  min-width: 13rem;
+  padding: var(--space-1);
+  right: 0;
+}
+
+.flz-menu-item {
+  border-radius: var(--radius-control);
+}
+
+.flz-menu-sep {
+  background: var(--border-subtle);
+  border: 0;
+  height: 1px;
+  margin: var(--space-1) 0;
+}
+
+/* ══ Command palette ══ */
+/* Hangs from the top of the scrim rather than centring in it, so the list
+   grows downward and the field stays where the eye already is. The surface,
+   the scrim and the rows are the recipes above; only the placement is new. */
+
+.flz-palette {
+  align-items: flex-start;
+  padding-top: 12vh;
+}
+
+.flz-palette-input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-default);
+  border-radius: 0;
+  font-size: var(--font-md);
+  padding: var(--space-4);
+  width: 100%;
+}
+
+.flz-palette-input:focus {
+  box-shadow: none;
+}
+
+.flz-palette-list {
+  list-style: none;
+  margin: 0;
+  max-height: 22rem;
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.flz-palette-option {
+  border-radius: var(--radius-control);
+  justify-content: space-between;
+}
+

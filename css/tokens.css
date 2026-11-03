@@ -1,0 +1,297 @@
+/*
+ * Flezha stylebook — design tokens
+ *
+ * Royal Purple + Gold brand palette, shared by every Flezha site.
+ * All site CSS MUST consume colors through these tokens.
+ *
+ * Every role has one color per theme, and the two mirror each other: the
+ * chrome, its ink and the accent swap light for dark. Shades in between are
+ * mixed from those roles rather than picked by hand.
+ *
+ * Solid-fill foreground/background pairs (use exactly these, never mix):
+ *   --brand-solid        ↔  --text-on-brand         (magenta / white)
+ *   --accent-solid       ↔  --text-on-accent        (plum in light, gold in dark / theme-flipped)
+ *   --chrome-accent      ↔  --text-on-chrome-accent (the accent, as it sits on the chrome)
+ *   --gold               ↔  --text-on-gold          (brand gold / near-black, both themes)
+ *   --chrome-inverse     ↔  --text-on-accent        (the other theme's chrome and its ink)
+ *   --positive           ↔  --text-on-positive      (green / theme-flipped)
+ *   --warning            ↔  --text-on-warning       (amber / theme-flipped)
+ *   --negative-solid     ↔  --text-on-negative      (red / white, both themes)
+ *
+ * A field's edge (--field-border) clears 3:1 against the field and every
+ * surface it sits on, so a form reads as a form in both themes.
+ *
+ * Every surface and ink is opaque. A translucent one takes its colour from
+ * whatever lies beneath — in the end the browser's own canvas — so neither
+ * the contrast gate nor an accessibility checker can know what it shows.
+ *
+ * The semantic trio — green, amber, red — states an outcome and is never
+ * interchangeable with the brand fills. `--accent-solid` marks interaction;
+ * a degraded operative is `--warning`, not the accent.
+ *
+ * The --series-* palette tells data apart — chart lines, drawings, a mark per
+ * item — and states no outcome. It is one palette for both themes, each
+ * colour clearing 3:1 on the base and raised surfaces of either.
+ *
+ * Mixing pairs (e.g. gold bg with white text) fails WCAG contrast — always
+ * use the matched foreground token.
+ *
+ * Breakpoints (media queries cannot read custom properties — use these
+ * literal values, consistently): mobile <= 599px, tablet 600–1023px,
+ * desktop >= 1024px, wide >= 1440px.
+ */
+
+:root {
+  /* ---- Brand constants (the same in both themes) ---- */
+  --chrome-pale: #d5c9d9;
+  --chrome-deep: #341136;
+  --gold: #fbbf24;
+  --text-on-gold: #12040f;
+  --accent-plum: #661070;
+
+  /* ---- Chrome (header, footer, sidebar) ---- */
+  /* The chrome follows the theme: pale in light, deep plum in dark. Its ink
+     and accent are the canvas's own, so a bar and the page it sits on can
+     never drift apart. --chrome-inverse is the other theme's chrome, for a
+     band that has to stand off the page in either theme. */
+  --purple-chrome: var(--chrome-pale);
+  --purple-chrome-raised: color-mix(in oklab, var(--purple-chrome), var(--text-on-chrome) 10%);
+  --purple-chrome-sunken: color-mix(in oklab, var(--purple-chrome), white 35%);
+  --purple-chrome-border: var(--border-default);
+  --text-on-chrome: var(--text-primary);
+  --text-on-chrome-muted: var(--text-secondary);
+  --chrome-accent: var(--accent-solid);
+  --chrome-accent-hover: var(--accent-solid-hover);
+  --text-on-chrome-accent: var(--text-on-accent);
+  --chrome-inverse: var(--chrome-deep);
+  --accent-inverse: var(--gold);
+
+  /* The chrome's paint: from the middle out to the right edge it fades toward
+     the chrome's own ink — deeper on the pale chrome, lighter on the deep one.
+     A header and a banner that both wear it read as one band. */
+  --chrome-band: linear-gradient(
+    to right,
+    var(--purple-chrome) 45%,
+    color-mix(in oklab, var(--purple-chrome), var(--text-on-chrome) 15%)
+  );
+
+  /* ---- Surfaces (light theme) — neutral, so magenta stays the brand's and a
+     tinted fill is never read as a state ---- */
+  --surface-base: #fafaff;
+  --surface-raised: #fff;
+  --surface-sunken: #e7e2ee;
+  --surface-hover: #ebe6f0;
+  /* The app shell's content sheet: the page's own base in both themes, so a
+     console's content sits on the same ground as flezha.com's. */
+  --surface-sheet: var(--surface-base);
+
+  /* A form field's fill and edge: its own pair rather than a surface, so a
+     field stands off the page and off a card alike. */
+  --field-bg: #fff;
+  --field-border: #857a96;
+
+  /* The two colours the logo files come in: the dark mark on light, white on
+     dark. A mask-painted logo takes this, never a brand or accent ink. */
+  --logo-ink: #280b2a;
+
+  /* ---- Text (light theme) ---- */
+  --text-primary: #1a0a33;
+  --text-secondary: #3e2b5e;
+  --text-muted: #6b5589;
+
+  /* Brand-colored TEXT. `--brand-solid` is a fill token — as a foreground it
+     only reaches 3.2:1 on the dark canvas, so never use it for `color:`. */
+  --text-brand: #86198f;
+  --text-on-brand: #fff;
+
+  /* Foreground paired with `--accent-solid`. Light theme uses a deep plum
+     for the accent, so white text is readable. See the dark-theme block
+     below — the pairing flips because dark theme uses bright gold. */
+  --text-on-accent: #fff;
+
+  /* Same flip for the warning and positive fills; the danger fill stays
+     white-on-red in both themes. */
+  --text-on-warning: #fff;
+  --text-on-negative: #fff;
+  --text-on-positive: #fff;
+
+  /* ---- Borders — one line tone per theme ---- */
+  --border-default: #c9bfd6;
+  --border-subtle: var(--border-default);
+
+  /* ---- Brand intent (light theme) — magenta-purple ---- */
+  --brand-solid: #86198f;
+  --brand-solid-hover: #a21caf;
+  --accent-solid: var(--accent-plum);
+  --accent-solid-hover: #3d1540;
+
+  /* ---- Semantic intent (light theme) ---- */
+  /* Green is a shade down from #047857, which reached only 3.87:1 on hover. */
+  --positive: #046b4e;
+  --positive-subtle: rgb(4 107 78 / 10%);
+
+  /* Amber has to go this dark to clear AA on the hover surface — #a16207
+     reaches only 3.48:1 there. The bright yellow lives in the dark theme. */
+  --warning: #854d0e;
+  --warning-subtle: rgb(133 77 14 / 10%);
+  --negative: #b91c1c;
+  --negative-subtle: rgb(185 28 28 / 10%);
+  --negative-solid: var(--negative);
+
+  /* ---- Data series (the same in both themes), in rotation order ---- */
+  --series-1: #2563eb;
+  --series-2: #d15905;
+  --series-3: #199044;
+  --series-4: #9e7905;
+  --series-5: #a855f7;
+  --series-6: #ec4899;
+  --series-7: #04889f;
+  --series-8: #ef4444;
+
+  /* ---- Effects (light theme) ---- */
+  --shadow-sm: 0 1px 2px rgb(64 10 69 / 10%);
+  --shadow-md: 0 4px 14px rgb(64 10 69 / 15%);
+  --shadow-lg: 0 14px 40px rgb(64 10 69 / 20%);
+  /* A neutral dim behind a drawer or a dialog; `.flz-modal` keeps a chrome one */
+  --scrim: rgb(23 20 28 / 35%);
+  --ring-focus: 0 0 0 3px color-mix(in srgb, var(--brand-solid) 40%, transparent);
+
+  /* Native-select caret, per theme (url() cannot reference currentcolor) */
+  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233e2b5e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* ---- Code (syntax roles) ---- */
+  /* A code block keeps a neutral ground in both themes; tokens borrow the
+     canvas inks, so highlighted code speaks the brand's colors. */
+  --code-ground: #e8e9ec;
+  /* A line picked out on the code ground, so the eye finds it. */
+  --code-highlight: color-mix(in oklab, var(--code-ground), var(--accent-solid) 7%);
+  --code-ink: var(--text-primary);
+  --code-comment: var(--text-muted);
+  --code-constant: var(--text-brand);
+  --code-function: var(--accent-solid);
+  --code-keyword: var(--text-brand);
+  --code-link: var(--text-brand);
+  --code-parameter: var(--text-secondary);
+  --code-punctuation: var(--text-secondary);
+  --code-string: var(--positive);
+
+  /* ---- Typography ---- */
+  --font-display:
+    'Space Grotesk', 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', consolas, 'Liberation Mono', menlo, monospace;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+
+  /* Marketing-density steps: section rhythm and hero breathing room.
+     App UIs stop at --space-5; content pages need larger gaps. */
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* ---- Typography scale (fluid via clamp) ---- */
+  --font-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem);
+  --font-sm: clamp(0.78rem, 0.72rem + 0.3vw, 0.85rem);
+  --font-md: clamp(0.88rem, 0.82rem + 0.3vw, 1rem);
+  /* The rail's links and the topbar: a step under body text, so the chrome
+     frames the content without competing with it. */
+  --font-chrome: clamp(0.82rem, 0.77rem + 0.3vw, 0.9375rem);
+  --font-lg: clamp(1rem, 0.92rem + 0.4vw, 1.15rem);
+  --font-xl: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+
+  /* Marketing-density steps: section titles and hero display type. */
+  --font-2xl: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --font-3xl: clamp(1.8rem, 1.45rem + 1.75vw, 2.6rem);
+  --font-hero: clamp(2.3rem, 1.75rem + 2.75vw, 4rem);
+
+  /* ---- Layout ---- */
+  --container-max: 75rem;
+
+  /* ---- Corners: controls slightly softened, surfaces square ---- */
+  --radius-control: 4px;
+  --radius-surface: 0;
+
+  /* ---- Touch target minimum ---- */
+  --touch-min: 44px;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --purple-chrome: var(--chrome-deep);
+  --purple-chrome-sunken: color-mix(in oklab, var(--purple-chrome), black 30%);
+  --chrome-inverse: var(--chrome-pale);
+  --accent-inverse: var(--accent-plum);
+
+  /* ---- Surfaces (dark theme) ---- */
+  /* The base is a plum-tinted near-black. What sits on it is near-neutral, so
+     plum stays the chrome's and brand text is not set on a purple ground. */
+  --surface-base: #1b1420;
+  --surface-raised: #262028;
+  --surface-sunken: #0d0a10;
+  --surface-hover: #2f2633;
+
+  /* Darker than any card, so a field reads as a well wherever it sits. */
+  --field-bg: #140f17;
+  --field-border: #857790;
+  --logo-ink: #fff;
+
+  /* ---- Text (dark theme) ---- */
+  --text-primary: #f5f0ff;
+  --text-secondary: #ddd1df;
+  --text-muted: #bcaebe;
+  --text-brand: #e9aff5;
+  --text-on-brand: #fff;
+
+  /* Dark theme's `--accent-solid` is bright gold (#fbbf24); pair with a
+     near-black foreground so the contrast passes WCAG AA. */
+  --text-on-accent: #12040f;
+  --text-on-warning: #12040f;
+  --text-on-positive: #12040f;
+
+  /* ---- Borders (dark theme) ---- */
+  --border-default: #51465a;
+
+  /* ---- Brand intent (dark theme) — magenta-purple ---- */
+  /* Brand darkens on hover: lightening past #c026d3 breaks white button text. */
+  --brand-solid: #c026d3;
+  --brand-solid-hover: #a21caf;
+  --accent-solid: #fbbf24;
+  --accent-solid-hover: #fcd34d;
+
+  /* ---- Semantic intent (dark theme) ---- */
+  --positive: #10b981;
+  --positive-subtle: rgb(16 185 129 / 14%);
+
+  /* Yellow, deliberately not the gold `--accent-solid` beside it: one states
+     an outcome, the other marks interaction. */
+  --warning: #facc15;
+  --warning-subtle: rgb(250 204 21 / 14%);
+  /* Red is a shade up from #ef4444, which reached only 4.04:1 on the raised
+     chrome surface. */
+  --negative: #f87171;
+  --negative-subtle: rgb(248 113 113 / 14%);
+  /* The danger fill stays a deep red under white text; the light red above
+     is for red text and marks on the dark surfaces. */
+  --negative-solid: #dc2626;
+
+  /* ---- Code (dark theme) ---- */
+  --code-ground: #2d2f35;
+
+  /* ---- Effects (dark theme) ---- */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 55%);
+  --shadow-md: 0 6px 18px rgb(0 0 0 / 60%);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / 65%);
+  --scrim: rgb(13 11 16 / 70%);
+  --ring-focus: 0 0 0 3px color-mix(in srgb, var(--brand-solid) 55%, transparent);
+  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9b8cc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

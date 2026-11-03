@@ -1,0 +1,32 @@
+/*
+ * Flezha stylebook — typefaces
+ *
+ * The three faces every Flezha surface sets type in. Kept apart from base.css
+ * so a site that brings its own reset can still load the same faces. The URLs
+ * are relative to this file: a bundler rewrites them, and a site serving the
+ * CSS unbundled places the fonts at `../fonts/` from it.
+ */
+
+@font-face {
+  font-display: swap;
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400 600;
+  src: url('../fonts/Inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  src: url('../fonts/JetBrainsMono-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600 700;
+  src: url('../fonts/SpaceGrotesk-latin.woff2') format('woff2');
+}

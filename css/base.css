@@ -1,0 +1,317 @@
+/*
+ * Flezha stylebook — base styles
+ *
+ * Fonts (fonts.css), reset, document defaults, form baseline, focus ring, and shared
+ * utilities. Import after tokens.css.
+ */
+
+@import './fonts.css';
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* A column that is at least the viewport tall, so the footer sits at the
+   bottom of a short page. */
+body {
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Content links take the accent, which marks interaction: plum in light, gold
+   in dark. The underline firms up under the pointer. The hover weighs no more
+   than `a`, so any class that colours a link (nav, buttons) keeps its colour. */
+a {
+  color: var(--accent-solid);
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+}
+
+a:where(:hover) {
+  color: var(--accent-solid-hover);
+  text-decoration-color: currentColor;
+}
+
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-sunken);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-control);
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--brand-solid);
+  cursor: pointer;
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+/* ── Form-element baseline ──
+   One shared visual contract for every text-input form element.
+   `:where(...)` keeps specificity at zero so site-level class selectors
+   override cleanly without `!important`. Sites must not redeclare
+   background / border / border-radius / padding / font-size on plain
+   `input` / `select` / `textarea` — opt in to `.form-field--compact` or
+   `.form-field--mono` for genuine variants. */
+input:where(
+  [type='text'],
+  [type='number'],
+  [type='email'],
+  [type='password'],
+  [type='search'],
+  [type='tel'],
+  [type='url'],
+  [type='date'],
+  [type='time'],
+  [type='datetime-local'],
+  [type='month'],
+  [type='week']
+),
+select,
+textarea,
+:where(.flz-dropdown-trigger) {
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-md);
+  min-height: var(--touch-min);
+  padding: 0.6rem 0.9rem;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+/* Chromium pads the date parts and the picker icon, which stands a date field
+   2px taller than the fields beside it. */
+input::-webkit-datetime-edit-fields-wrapper,
+input::-webkit-calendar-picker-indicator {
+  padding-block: 0;
+}
+
+/* Native selects: same box, custom caret. The OS still owns the opened
+   option list; only its colors are tintable. */
+select {
+  appearance: none;
+  background-image: var(--select-caret);
+  background-position: right 0.9rem center;
+  background-repeat: no-repeat;
+  background-size: 0.7rem;
+  cursor: pointer;
+  padding-right: 2.4rem;
+}
+
+select.form-field--compact {
+  padding-right: 2rem;
+}
+
+select option {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+input:where(
+  [type='text'],
+  [type='number'],
+  [type='email'],
+  [type='password'],
+  [type='search'],
+  [type='tel'],
+  [type='url'],
+  [type='date'],
+  [type='time'],
+  [type='datetime-local'],
+  [type='month'],
+  [type='week']
+):focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+:where(.flz-dropdown-trigger):focus-visible {
+  box-shadow: var(--ring-focus);
+  outline: none;
+}
+
+input:where(
+  [type='text'],
+  [type='number'],
+  [type='email'],
+  [type='password'],
+  [type='search'],
+  [type='tel'],
+  [type='url'],
+  [type='date'],
+  [type='time'],
+  [type='datetime-local'],
+  [type='month'],
+  [type='week']
+):disabled,
+select:disabled,
+textarea:disabled,
+:where(.flz-dropdown-trigger):disabled {
+  background: var(--surface-sunken);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input:where(
+  [type='text'],
+  [type='number'],
+  [type='email'],
+  [type='password'],
+  [type='search'],
+  [type='tel'],
+  [type='url'],
+  [type='date'],
+  [type='time'],
+  [type='datetime-local'],
+  [type='month'],
+  [type='week']
+)[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--negative);
+}
+
+/* Density variants — opt in to tighter geometry without redeclaring
+   surface / border / radius. Composes with the baseline above. */
+.form-field--compact {
+  font-size: var(--font-sm);
+  min-height: 36px;
+  padding: 0.4rem 0.7rem;
+}
+
+.form-field--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile: bump touch target to 44 px and font size ≥ 16 px so iOS Safari
+   does not auto-zoom the viewport on focus. */
+@media (width <= 599px) {
+  input:where(
+    [type='text'],
+    [type='number'],
+    [type='email'],
+    [type='password'],
+    [type='search'],
+    [type='tel'],
+    [type='url'],
+    [type='date'],
+    [type='time'],
+    [type='datetime-local'],
+    [type='month'],
+    [type='week']
+  ),
+  select,
+  textarea {
+    font-size: max(16px, var(--font-md));
+    min-height: var(--touch-min);
+  }
+
+  .form-field--compact {
+    font-size: max(16px, var(--font-sm));
+    min-height: var(--touch-min);
+  }
+}
+
+:focus-visible {
+  border-radius: var(--radius-control);
+  box-shadow: var(--ring-focus);
+  outline: 2px solid var(--border-default);
+  outline-offset: 2px;
+}
+
+button:active,
+a:active,
+[role='button']:active {
+  opacity: 0.85;
+}
+
+/* ── Visually-hidden utility ──
+   Accessible text that is not painted. `position: absolute` alone escapes to
+   the initial containing block and can widen the document, so the offset is
+   pinned rather than left at the static position. */
+.visually-hidden {
+  block-size: 1px;
+  border: 0;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  inset-inline-start: 0;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* ── Shared table-scroll utility ──
+   Wide tables scroll inside their own box instead of widening the document.
+   `position: relative` keeps absolutely-positioned children (e.g. a
+   `.visually-hidden` caption) anchored to the wrapper rather than the viewport. */
+.table-scroll {
+  overflow-x: auto;
+  position: relative;
+  width: 100%;
+}
+
+/* ── Phone-only hide ── */
+@media (width <= 599px) {
+  .flz-hide-mobile {
+    display: none;
+  }
+}
+
+/* ── Reduced motion ──
+   Zero out durations AND delays: a `forwards` keyframe with a surviving
+   delay would still hide content until the delay elapsed. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
