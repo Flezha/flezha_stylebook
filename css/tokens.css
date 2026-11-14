@@ -220,10 +220,18 @@
   --touch-min: 44px;
 }
 
-/* `only` stops browsers with a forced dark mode (Samsung Internet, Chrome's
-   auto-dark) from darkening the light theme over a dark device. */
+/* Browsers with a forced dark mode darken pages that do not declare their own
+   themes. `only` turns Chrome's off for the light theme. Samsung Internet
+   ignores it and instead looks for a prefers-color-scheme rule in the CSS and
+   a <meta name="color-scheme" content="light dark"> in each site's <head>. */
 [data-theme='light'] {
   color-scheme: only light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+  }
 }
 
 [data-theme='dark'] {
