@@ -220,8 +220,10 @@
   --touch-min: 44px;
 }
 
+/* `only` stops browsers with a forced dark mode (Samsung Internet, Chrome's
+   auto-dark) from darkening the light theme over a dark device. */
 [data-theme='light'] {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 [data-theme='dark'] {
