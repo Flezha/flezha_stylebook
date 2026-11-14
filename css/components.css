@@ -506,17 +506,29 @@ a.flz-tile:focus-visible {
 
 /* A square logo painted through as a mask in the logo's own ink — the dark
    mark in light, white in dark, the only two colours the logo files come in.
-   The site sets the image (`mask-image`) and the height. */
+   The site sets the image (`mask-image`) and the height.
+   The ink is a text decoration, not a background: browsers that force a dark
+   mode (Samsung Internet's "Dark sites") recolour text but leave a dark
+   background dark, which would sink the mark into the darkened page. */
 .flz-logo {
   -webkit-mask-position: center;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-size: contain;
   aspect-ratio: 1;
-  background: var(--logo-ink);
+  color: var(--logo-ink);
   display: block;
   mask-position: center;
   mask-repeat: no-repeat;
   mask-size: contain;
+  overflow: hidden;
+}
+
+.flz-logo::before {
+  color: transparent;
+  content: 'x' / '';
+  display: block;
+  letter-spacing: 100vmax;
+  text-decoration: line-through var(--logo-ink) 100vmax;
 }
 
 .flz-brand-name {
