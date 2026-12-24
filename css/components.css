@@ -529,6 +529,8 @@ a.flz-tile:focus-visible {
   display: block;
   letter-spacing: 100vmax;
   text-decoration: line-through var(--logo-ink) 100vmax;
+  /* Newer Safari would size the logo to the letter's spacing. */
+  width: 0;
 }
 
 .flz-brand-name {
