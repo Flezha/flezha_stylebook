@@ -215,6 +215,7 @@ const SOLID_PAIRS = config.solidPairs ?? [
   ['--accent-solid', '--text-on-accent'],
   ['--chrome-accent', '--text-on-chrome-accent'],
   ['--gold', '--text-on-gold'],
+  ['--notice', '--text-on-notice'],
   ['--chrome-inverse', '--text-on-accent'],
   ['--warning', '--text-on-warning'],
   ['--negative-solid', '--text-on-negative'],

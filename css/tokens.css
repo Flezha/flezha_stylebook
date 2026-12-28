@@ -13,6 +13,7 @@
  *   --accent-solid       ↔  --text-on-accent        (plum in light, gold in dark / theme-flipped)
  *   --chrome-accent      ↔  --text-on-chrome-accent (the accent, as it sits on the chrome)
  *   --gold               ↔  --text-on-gold          (brand gold / near-black, both themes)
+ *   --notice             ↔  --text-on-notice        (muted sand / near-black, both themes)
  *   --chrome-inverse     ↔  --text-on-accent        (the other theme's chrome and its ink)
  *   --positive           ↔  --text-on-positive      (green / theme-flipped)
  *   --warning            ↔  --text-on-warning       (amber / theme-flipped)
@@ -47,6 +48,9 @@
   --chrome-deep: #341136;
   --gold: #fbbf24;
   --text-on-gold: #12040f;
+  /* Softer than the gold, so a standing notice reads as news, not an alarm. */
+  --notice: #d7bb9b;
+  --text-on-notice: #12040f;
   --accent-plum: #661070;
 
   /* ---- Chrome (header, footer, sidebar) ---- */

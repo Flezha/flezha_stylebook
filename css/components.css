@@ -749,7 +749,7 @@ a.flz-tile:focus-visible {
 }
 
 /* ══ Notice bar ══ */
-/* A gold announcement bar stuck above the header. Its height is fixed so
+/* A sand announcement bar stuck above the header. Its height is fixed so
    everything sized against the chrome can count on --notice-height; a phone
    gets room for the text to wrap to two lines. */
 
@@ -769,8 +769,8 @@ a.flz-tile:focus-visible {
 
 .flz-notice {
   align-items: center;
-  background: var(--gold);
-  color: var(--text-on-gold);
+  background: var(--notice);
+  color: var(--text-on-notice);
   display: flex;
   font-size: var(--font-sm);
   font-weight: 500;
@@ -801,11 +801,11 @@ a.flz-tile:focus-visible {
 }
 
 .flz-notice-close:hover {
-  background: color-mix(in srgb, var(--text-on-gold) 12%, transparent);
+  background: color-mix(in srgb, var(--text-on-notice) 12%, transparent);
 }
 
 .flz-notice-close:focus-visible {
-  outline: 2px solid var(--text-on-gold);
+  outline: 2px solid var(--text-on-notice);
   outline-offset: 1px;
 }
 
