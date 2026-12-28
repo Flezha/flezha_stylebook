@@ -49,7 +49,7 @@ What every Flezha page shares, whatever its header looks like.
 | `.flz-facts` | A definition-list grid of figures. |
 | `.flz-header`, `.flz-brand`, `.flz-logo`, `.flz-nav`, `.flz-nav-link`, `.flz-chrome-icon-btn`, `.flz-theme-sun`/`.flz-theme-moon`, `.flz-hamburger`, `.flz-chrome-menu`, `.flz-mobile-panel` | Chrome: the sticky header in the chrome band, a mask-tinted logo, navigation, icon buttons, the theme-toggle icons, and the phone menu. A site sets its own header height and layout. |
 | `.flz-footer`, `.flz-footer-inner`, `.flz-footer-tagline`, `.flz-footer-links`, `.flz-footer-copy` | The footer on the chrome. |
-| `.flz-notice`, `.flz-notice-close` | A gold announcement bar stuck above the header; it sets `--notice-height`, which the header and anchor offsets count with. |
+| `.flz-notice`, `.flz-notice-close` | A sand announcement bar stuck above the header; it sets `--notice-height`, which the header and anchor offsets count with. |
 | `.flz-band` + `--gold`, `--inverse` | Full-bleed sections in brand gold or in the other theme's chrome; `--band-muted` is the band's supporting ink. |
 | `.flz-tablist`, `.flz-tab`, `.flz-tabpanel`, `details.flz-accordion` | In-page tabs and a no-JS disclosure. |
 | `.flz-code`, `.flz-code--wrap`, `.flz-code-caption` | A code block on the code ground. A highlighter emitting inline colors should map onto the `--code-*` roles. `--wrap` wraps long lines, for payloads, tokens and schemas that must stay in view. |
@@ -163,7 +163,8 @@ Wrap components thinly: an Angular `flz-button`, a Phoenix
    the logo files come in — never a brand or accent ink.
 5. **The accent marks interaction** (hover, active nav, accent CTAs): deep
    plum in light, gold in dark. Magenta is the brand fill, and `--gold` is the
-   brand constant for bands and the notice bar. They are not interchangeable.
+   brand constant for bands; the notice bar takes the softer `--notice`. They
+   are not interchangeable.
 6. **One 1px line per seam.** Hairline borders do the separating; shadows
    stay restrained (and purple-tinted in light theme).
 7. **Corners are nearly square.** Controls (buttons, fields, badges) take
